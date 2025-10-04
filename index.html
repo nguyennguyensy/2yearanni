@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kỉ niệm 2 năm</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: black;
+    }
+    #startBtn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      padding: 20px 40px;
+      font-size: 5vw;
+      border: 2px #b30059 solid;
+      border-radius: 20px;
+      background-color: pink;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #startBtn:hover {
+      background-color: hotpink;
+      color: white;
+      border: 2px white solid;
+    }
+    #content {
+      display: none;
+      background-color: #ffe6f2; /* hồng nhạt */
+      height: 100vh;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: center;
+    }
+
+    #slide img {
+      max-width: 100%;
+      height: 88vh;
+      border-radius: 10px;
+      object-fit: contain;
+      transition: opacity 1s ease-in-out;
+      opacity: 0;
+    }
+    #caption {
+      font-size: 2vw;
+      margin-top: 0.5vh;
+      color: #b30059;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nút bắt đầu -->
+  <button id="startBtn">Mừng kỉ niệm 2 năm</button>
+
+  <!-- Nội dung sau khi bấm -->
+  <div id="content">
+    <!-- Nhạc (bạn thay link mp3 của bạn vào src) -->
+    <audio id="bgMusic" src="VMVH.mp3"></audio>
+
+    <div id="slide">
+      <img id="slideImage" src="" alt="Hình kỉ niệm">
+      <div id="caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const content = document.getElementById("content");
+    const music = document.getElementById("bgMusic");
+    const slideImage = document.getElementById("slideImage");
+    const caption = document.getElementById("caption");
+
+    // Danh sách ảnh + chữ (bạn thêm vào ở đây)
+    const slides = [
+      { img: "img1.JPG", text: "Hello bé! Hôm nay là ngày kỉ niệm 2 năm yêu nhau của tụi mình. \n Mình cùng ôn chuyện cũ một xíu nhaaaaa" },
+      { img: "img2.JPG", text: "Lúc này mình còn là mập mờ nè" },
+      { img: "img3.jpeg", text: "Rùi tụi mình yêu xa, sống chung nhà online" },
+      { img: "img4.jpg", text: "Rồi vô nhà nhau chơi online nè" },
+      { img: "img5.jpg", text: "Cái New York Times này là NYT, Nguyên Yêu Thư nè"},
+      { img: "img6.PNG", text: "Hồi này anh sắp về nè. Uiii soái ca quá" },
+      { img: "img7.JPG", text: "Hôm đầu tiên mình gặp nhauuuu!" },
+      { img: "img8.JPG", text: "Xong ùi đi chụp nhiều photobooth vaiii" },
+      { img: "img9.PNG", text: "Anh tới ra mắt bố mẹ em hẹ hẹ" },
+      { img: "img10.PNG", text: "Thế là được đi ntpmm hihiii" },
+      { img: "img11.PNG", text: "Gòi Tết tới lại qua nhà em chơi lần nữaaaa" },
+      { img: "img12.PNG", text: "Xong đi Hội chùa tô tượng nè hihiii" },
+      { img: "img13.jpeg", text: "Mới gần đây em vẽ cho anh nè. Anh thích lắm" },
+      { img: "img14.jpeg", text: "Gòi rồi lần đầu tiên anh thấy thiên thần của anh say" },
+      { img: "img15.JPG", text: "2 năm qua, đã có lúc xa, lúc gần, nhưng em vẫn luôn ở bên anh. \nAnh cảm ơn em nhiều lắm! \n ANH YÊU EM" },
+     
+    ];
+
+    let current = 0;
+
+    startBtn.addEventListener("click", () => {
+      startBtn.style.display = "none";
+      content.style.display = "block";
+      document.body.style.backgroundColor = "#ffe6f2"; // đổi nền hồng nhạt
+      music.play();
+      showSlide();
+    });
+
+    function showSlide() {
+  const slide = slides[current];
+  slideImage.style.opacity = 0; // mờ ảnh cũ đi
+
+  setTimeout(() => {
+    slideImage.src = slide.img;
+    slideImage.style.opacity = 1; // hiện ảnh mới
+    caption.innerText = "";       // xóa chữ cũ
+    typeText(slide.text, 0);      // gõ từng chữ
+  }, 500);
+}
+
+function typeText(text, i) {
+  if (i < text.length) {
+    const char = text.charAt(i) === " " ? "&nbsp;" : text.charAt(i);
+    caption.innerHTML += char;
+    setTimeout(() => typeText(text, i + 1), 70); // tốc độ gõ
+  } else {
+    // Nếu chưa tới ảnh cuối → chuyển ảnh sau 1.5 giây
+    if (current < slides.length - 1) {
+      setTimeout(() => {
+        current++;
+        showSlide();
+      }, 1500);
+    }
+    // Ảnh cuối thì giữ nguyên
+  }
+}
+
+  </script>
+
+</body>
+</html>
